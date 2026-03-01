@@ -1,0 +1,159 @@
+.orders-page {
+  min-height: 100vh;
+  background: linear-gradient(145deg, #0f0f1a 0%, #1a1a2e 50%, #16213e 100%);
+  color: #e8e8ed;
+  padding: 1.5rem;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.orders-header {
+  margin-bottom: 1.5rem;
+}
+
+.orders-header h1 {
+  margin: 0 0 0.35rem;
+  font-size: 1.5rem;
+}
+
+.orders-header p {
+  margin: 0;
+  color: #8b8b9e;
+  font-size: 0.9rem;
+}
+
+.orders-header p:first-child {
+  margin-bottom: 0.35rem;
+}
+
+.orders-header p:first-child a {
+  color: #818cf8;
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+
+.orders-header p:first-child a:hover {
+  text-decoration: underline;
+}
+
+.orders-error {
+  padding: 0.75rem 1rem;
+  background: rgba(239, 68, 68, 0.15);
+  border-radius: 10px;
+  color: #fca5a5;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.orders-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.orders-card h2 {
+  margin: 0 0 1rem;
+  font-size: 1.05rem;
+}
+
+.orders-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.orders-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  color: #8b8b9e;
+}
+
+.orders-form input,
+.orders-form select {
+  padding: 0.65rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #e8e8ed;
+  font-size: 0.95rem;
+}
+
+.orders-form button {
+  padding: 0.75rem 1rem;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 0.25rem;
+}
+
+.orders-form button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.orders-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.orders-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.orders-list li:last-child {
+  border-bottom: none;
+}
+
+.order-action {
+  font-weight: 600;
+  min-width: 52px;
+}
+
+.order-action.CALL {
+  color: #86efac;
+}
+
+.order-action.PUT {
+  color: #fca5a5;
+}
+
+.order-amount {
+  color: #a5b4fc;
+}
+
+.order-status {
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  color: #8b8b9e;
+}
+
+.order-time {
+  color: #6b6b7b;
+  font-size: 0.8rem;
+  margin-left: auto;
+}
+
+.order-source {
+  font-size: 0.75rem;
+  color: #8b8b9e;
+}
+
+.empty {
+  color: #8b8b9e;
+  margin: 0;
+  font-size: 0.9rem;
+}

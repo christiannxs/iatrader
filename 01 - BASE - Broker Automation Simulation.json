@@ -1,0 +1,225 @@
+{
+  "name": "Broker Automation Simulation",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "connect-broker",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "6fd3d009-6330-4bc8-b2ba-ca051c863788",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [
+        -720,
+        112
+      ],
+      "webhookId": "7e4e9b91-7a7b-4457-a94b-3c51b1185f28"
+    },
+    {
+      "parameters": {
+        "keepOnlySet": true,
+        "values": {
+          "string": [
+            {
+              "name": "broker_slug",
+              "value": "={{$json[\"broker_slug\"]}}"
+            },
+            {
+              "name": "username",
+              "value": "={{$json[\"username\"]}}"
+            },
+            {
+              "name": "password",
+              "value": "={{$json[\"password\"]}}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "1aa2c1db-5b5d-42b2-ba8a-155ff951c623",
+      "name": "Organize Input",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 2,
+      "position": [
+        -448,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{$json[\"username\"]}}",
+              "operation": "isNotEmpty"
+            }
+          ]
+        }
+      },
+      "id": "37a92e91-0bd4-4a2b-8df3-8f36e01e37eb",
+      "name": "Validate Credentials",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        -240,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "functionCode": "return [{\n  broker: $json.broker_slug,\n  session_token: 'SESSION_' + Math.random().toString(36).substring(2),\n  status: 'authenticated'\n}];"
+      },
+      "id": "453195aa-2a88-444e-8b23-b11bbbe3647d",
+      "name": "Simulate Authentication",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "functionCode": "const price = Math.random() * (1.2 - 1.0) + 1.0;\nconst direction = price > 1.1 ? 'CALL' : 'PUT';\n\nreturn [{\n  price,\n  signal: direction\n}];"
+      },
+      "id": "aeaed4cb-81b3-4f56-ac52-b91c076facc1",
+      "name": "Simulate Strategy Engine",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [
+        208,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "functionCode": "return [{\n  order_id: 'ORDER_' + Date.now(),\n  action: $json.signal,\n  amount: 10,\n  status: 'executed'\n}];"
+      },
+      "id": "f70a5d0d-7d84-4ac1-bd4e-25b39ee52c99",
+      "name": "Simulate Order Execution",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [
+        400,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "09c6620f-f4ad-45d9-aa91-7239b4acbd46",
+      "name": "Respond Success",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        608,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "289135ed-b7d3-403f-a262-b0cd2ef9a9ae",
+      "name": "Respond Error",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        0,
+        208
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Organize Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Organize Input": {
+      "main": [
+        [
+          {
+            "node": "Validate Credentials",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Credentials": {
+      "main": [
+        [
+          {
+            "node": "Simulate Authentication",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simulate Authentication": {
+      "main": [
+        [
+          {
+            "node": "Simulate Strategy Engine",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simulate Strategy Engine": {
+      "main": [
+        [
+          {
+            "node": "Simulate Order Execution",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simulate Order Execution": {
+      "main": [
+        [
+          {
+            "node": "Respond Success",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "c0b3a307-4f11-4ea9-88c4-0b6016b880cd",
+  "meta": {
+    "instanceId": "bb0565afed600edf9122358d0d75ade88f9139f362aa2187ed49bec399e4a5a5"
+  },
+  "id": "jZn5hKv0sXovtvYC",
+  "tags": []
+}
